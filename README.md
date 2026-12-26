@@ -106,4 +106,4 @@ The walkthrough will ask you to explain every line, so read `src/services/dispat
 
 | Date | Tool | What it helped with | What I reviewed / changed |
 |---|---|---|---|
-| 2026-12-21 | Claude | Initial scaffold: schema, dispatch worker, SSE, webhook, tests, simulator | _write your review notes here_ |
+| 2026-12-21 | Claude | Initial scaffold: schema, dispatch worker, SSE, webhook, tests, simulator | Ran the tests and the simulator myself, deployed on Render, read through dispatch, payments and order state code. Add anything you changed or learned.|
