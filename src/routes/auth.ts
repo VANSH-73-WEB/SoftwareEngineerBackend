@@ -12,12 +12,15 @@ const Register = z.object({
   capacity: z.number().int().min(1).max(10).optional(),
 }).refine((v) => v.role !== 'restaurant' || (v.lat !== undefined && v.lng !== undefined), { message: 'restaurants need lat and lng' });
 
+
+
 export async function authRoutes(app: FastifyInstance) {
   app.post('/api/auth/register', async (req, reply) => {
     const b = Register.parse(req.body);
     const hash = await bcrypt.hash(b.password, 10);
     try {
       const r = await pool.query(
+        
         `INSERT INTO users(email,password_hash,role,name,lat,lng,capacity) VALUES ($1,$2,$3,$4,$5,$6,$7) RETURNING id,email,role,name`,
         [b.email.toLowerCase(), hash, b.role, b.name, b.lat ?? null, b.lng ?? null, b.capacity ?? 2]);
       const u = r.rows[0];
